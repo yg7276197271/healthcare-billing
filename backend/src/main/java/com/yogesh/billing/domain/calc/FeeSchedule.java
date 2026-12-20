@@ -41,10 +41,6 @@ public class FeeSchedule {
         return row[bandFor(experienceYears)];
     }
 
-    public Map<Specialty, BigDecimal[]> all() {
-        return Map.copyOf(fees);
-    }
-
     private int bandFor(int experienceYears) {
         if (experienceYears >= TOP_BAND_STARTS_AT) {
             return 2;
