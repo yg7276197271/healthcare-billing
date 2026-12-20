@@ -1,0 +1,159 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #f4f6f8;
+  color: #1f2933;
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 1.6rem;
+}
+
+fieldset {
+  background: #fff;
+  border: 1px solid #d8dee4;
+  border-radius: 8px;
+  margin: 0 0 16px;
+  padding: 12px 16px 16px;
+}
+
+legend {
+  font-weight: 600;
+  padding: 0 6px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 0.85rem;
+  color: #52606d;
+}
+
+input,
+select {
+  padding: 8px 10px;
+  border: 1px solid #b8c2cc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background: #fff;
+}
+
+input[readonly] {
+  background: #eef1f4;
+}
+
+.has-error input,
+.has-error select {
+  border-color: #c53030;
+}
+
+.error-text {
+  color: #c53030;
+  font-size: 0.8rem;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #e4e7eb;
+  color: #1f2933;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.banner {
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+
+.banner.error {
+  background: #fdecec;
+  color: #9b1c1c;
+}
+
+.banner.success {
+  background: #e6f6ec;
+  color: #1e6b3a;
+}
+
+.bill {
+  background: #fff;
+  border: 1px solid #d8dee4;
+  border-radius: 8px;
+  padding: 12px 16px 16px;
+}
+
+.bill h2 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+}
+
+.bill-facts {
+  margin: 0 0 10px;
+  color: #52606d;
+  font-size: 0.85rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td {
+  padding: 8px 4px;
+  border-bottom: 1px solid #eef1f4;
+}
+
+td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+tr.total td {
+  font-weight: 700;
+  border-top: 2px solid #1f2933;
+}
+
+tr.copay td {
+  font-weight: 700;
+  color: #9a3412;
+}
