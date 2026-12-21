@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ApiError, completeBilling, previewBill } from './api/billingApi.js';
 import BillSummary from './components/BillSummary.jsx';
 import DoctorForm from './components/DoctorForm.jsx';
@@ -6,7 +6,7 @@ import InsuranceForm from './components/InsuranceForm.jsx';
 import PatientForm from './components/PatientForm.jsx';
 import useSpecialties from './hooks/useSpecialties.js';
 import { usToIso } from './utils/dates.js';
-import { checkField, checkForm } from './utils/validation.js';
+import { checkField, checkForm, FIELD_ORDER } from './utils/validation.js';
 
 const emptyForm = {
   patient: { firstName: '', lastName: '', dob: '' },
@@ -47,6 +47,7 @@ function App() {
   const [fieldErrors, setFieldErrors] = useState({});
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
+  const formRef = useRef(null); // lets us move the cursor to the first field with a problem
 
   function updateSection(section, name, value) {
     setForm((current) => ({ ...current, [section]: { ...current[section], [name]: value } }));
@@ -68,6 +69,14 @@ function App() {
     setFieldErrors((current) => (problem ? { ...current, [path]: problem } : withoutKey(current, path)));
   }
 
+  // Puts the cursor in the first invalid field, in page order. Field ids look like "doctor-npi".
+  function focusFirstInvalid(errors) {
+    const firstPath = FIELD_ORDER.find((path) => errors[path]);
+    if (firstPath) {
+      formRef.current.querySelector(`#${firstPath.replace('.', '-')}`)?.focus();
+    }
+  }
+
   function clearAll() {
     setForm(emptyForm);
     setBill(null);
@@ -83,6 +92,7 @@ function App() {
     const localErrors = checkForm(form);
     if (Object.keys(localErrors).length > 0) {
       setFieldErrors(localErrors);
+      focusFirstInvalid(localErrors);
       return null;
     }
 
@@ -93,6 +103,7 @@ function App() {
       if (error instanceof ApiError) {
         const errors = toFieldErrors(error.errors);
         setFieldErrors(errors);
+        focusFirstInvalid(errors);
         if (errors.body) {
           setMessage(errors.body);
         }
@@ -126,7 +137,7 @@ function App() {
     <main>
       <h1>Healthcare Billing</h1>
 
-      <form onSubmit={handleCalculate} noValidate>
+      <form ref={formRef} onSubmit={handleCalculate} noValidate>
         <PatientForm
           values={form.patient}
           errors={fieldErrors}
