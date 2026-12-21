@@ -10,18 +10,21 @@ import java.util.concurrent.ConcurrentHashMap;
 @Repository
 public class InMemoryAppointmentRepository implements AppointmentRepository {
 
-    private final Map<String, Appointment> appointments = new ConcurrentHashMap<>();
+    // patient key -> (appointment id -> appointment). Counting looks at one patient's
+    // visits only, so it does not slow down as other patients are added.
+    private final Map<String, Map<String, Appointment>> byPatient = new ConcurrentHashMap<>();
 
     @Override
     public Appointment save(Appointment appointment) {
-        appointments.put(appointment.id(), appointment);
+        byPatient.computeIfAbsent(appointment.patientKey(), key -> new ConcurrentHashMap<>())
+                .put(appointment.id(), appointment);
         return appointment;
     }
 
     @Override
     public int countComplete(String patientKey) {
-        return (int) appointments.values().stream()
-                .filter(a -> a.patientKey().equals(patientKey))
+        Map<String, Appointment> visits = byPatient.getOrDefault(patientKey, Map.of());
+        return (int) visits.values().stream()
                 .filter(a -> a.status() == AppointmentStatus.COMPLETE)
                 .count();
     }
