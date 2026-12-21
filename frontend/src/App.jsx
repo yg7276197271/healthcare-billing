@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
-import { ApiError, completeBilling, getSpecialties, previewBill } from './api/billingApi.js';
+import { useState } from 'react';
+import { ApiError, completeBilling, previewBill } from './api/billingApi.js';
 import BillSummary from './components/BillSummary.jsx';
 import DoctorForm from './components/DoctorForm.jsx';
 import InsuranceForm from './components/InsuranceForm.jsx';
 import PatientForm from './components/PatientForm.jsx';
+import useSpecialties from './hooks/useSpecialties.js';
 import { usToIso } from './utils/dates.js';
 import { checkField, checkForm } from './utils/validation.js';
 
@@ -40,18 +41,12 @@ function toFieldErrors(apiErrors) {
 
 function App() {
   const [form, setForm] = useState(emptyForm);
-  const [specialties, setSpecialties] = useState([]);
+  const { specialties, error: specialtiesError } = useSpecialties();
   const [bill, setBill] = useState(null);
   const [completedId, setCompletedId] = useState(null);
   const [fieldErrors, setFieldErrors] = useState({});
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    getSpecialties()
-      .then(setSpecialties)
-      .catch(() => setMessage('Could not load specialties. Is the backend running?'));
-  }, []);
 
   function updateSection(section, name, value) {
     setForm((current) => ({ ...current, [section]: { ...current[section], [name]: value } }));
@@ -152,7 +147,9 @@ function App() {
           onBlur={(name) => handleBlur('doctor', name)}
         />
 
-        {message && <p className="banner error">{message}</p>}
+        {(message || specialtiesError) && (
+          <p className="banner error">{message || specialtiesError}</p>
+        )}
 
         <div className="actions">
           <button type="submit" disabled={loading}>
