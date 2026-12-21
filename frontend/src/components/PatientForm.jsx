@@ -1,7 +1,7 @@
 import Field from './Field.jsx';
 import { calculateAge } from '../utils/dates.js';
 
-function PatientForm({ values, errors, onChange }) {
+function PatientForm({ values, errors, onChange, onBlur }) {
   return (
     <fieldset>
       <legend>Patient</legend>
@@ -11,6 +11,7 @@ function PatientForm({ values, errors, onChange }) {
           label="First name"
           value={values.firstName}
           onChange={(v) => onChange('firstName', v)}
+          onBlur={() => onBlur('firstName')}
           error={errors['patient.firstName']}
         />
         <Field
@@ -18,6 +19,7 @@ function PatientForm({ values, errors, onChange }) {
           label="Last name"
           value={values.lastName}
           onChange={(v) => onChange('lastName', v)}
+          onBlur={() => onBlur('lastName')}
           error={errors['patient.lastName']}
         />
         <Field
@@ -25,6 +27,7 @@ function PatientForm({ values, errors, onChange }) {
           label="Date of birth"
           value={values.dob}
           onChange={(v) => onChange('dob', v)}
+          onBlur={() => onBlur('dob')}
           error={errors['patient.dob']}
           placeholder="MM/DD/YYYY"
           maxLength={10}

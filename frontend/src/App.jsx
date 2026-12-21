@@ -5,39 +5,13 @@ import DoctorForm from './components/DoctorForm.jsx';
 import InsuranceForm from './components/InsuranceForm.jsx';
 import PatientForm from './components/PatientForm.jsx';
 import { usToIso } from './utils/dates.js';
+import { checkField, checkForm } from './utils/validation.js';
 
 const emptyForm = {
   patient: { firstName: '', lastName: '', dob: '' },
   insurance: { bin: '', pcn: '', memberId: '' },
   doctor: { firstName: '', lastName: '', npi: '', specialty: '', practiceStartDate: '' },
 };
-
-// The cheap checks only. The server repeats them and also checks the rest (NPI checksum, future dates...).
-function checkForm(form) {
-  const errors = {};
-  const required = (path, value) => {
-    if (!value.trim()) {
-      errors[path] = 'is required';
-    }
-  };
-  required('patient.firstName', form.patient.firstName);
-  required('patient.lastName', form.patient.lastName);
-  required('insurance.bin', form.insurance.bin);
-  required('insurance.pcn', form.insurance.pcn);
-  required('insurance.memberId', form.insurance.memberId);
-  required('doctor.firstName', form.doctor.firstName);
-  required('doctor.lastName', form.doctor.lastName);
-  required('doctor.npi', form.doctor.npi);
-  required('doctor.specialty', form.doctor.specialty);
-
-  if (!errors['patient.dob'] && !usToIso(form.patient.dob)) {
-    errors['patient.dob'] = 'must be a valid date as MM/DD/YYYY';
-  }
-  if (!usToIso(form.doctor.practiceStartDate)) {
-    errors['doctor.practiceStartDate'] = 'must be a valid date as MM/DD/YYYY';
-  }
-  return errors;
-}
 
 // The API expects ISO dates, the form holds US dates.
 function toRequest(form) {
@@ -49,6 +23,11 @@ function toRequest(form) {
       practiceStartDate: usToIso(form.doctor.practiceStartDate),
     },
   };
+}
+
+function withoutKey(object, key) {
+  const { [key]: removed, ...rest } = object;
+  return rest;
 }
 
 function toFieldErrors(apiErrors) {
@@ -76,9 +55,22 @@ function App() {
 
   function updateSection(section, name, value) {
     setForm((current) => ({ ...current, [section]: { ...current[section], [name]: value } }));
+    // Editing a field clears its old error; it is checked again when the user leaves it.
+    setFieldErrors((current) => withoutKey(current, `${section}.${name}`));
     // The bill on screen belongs to the old values, so drop it.
     setBill(null);
     setCompletedId(null);
+  }
+
+  // Check one field when the user leaves it. Empty fields are left alone until submit, so
+  // tabbing through the form doesn't fill it with "is required" messages.
+  function handleBlur(section, name) {
+    const path = `${section}.${name}`;
+    if (form[section][name] === '') {
+      return;
+    }
+    const problem = checkField(path, form);
+    setFieldErrors((current) => (problem ? { ...current, [path]: problem } : withoutKey(current, path)));
   }
 
   function clearAll() {
@@ -144,17 +136,20 @@ function App() {
           values={form.patient}
           errors={fieldErrors}
           onChange={(name, value) => updateSection('patient', name, value)}
+          onBlur={(name) => handleBlur('patient', name)}
         />
         <InsuranceForm
           values={form.insurance}
           errors={fieldErrors}
           onChange={(name, value) => updateSection('insurance', name, value)}
+          onBlur={(name) => handleBlur('insurance', name)}
         />
         <DoctorForm
           values={form.doctor}
           errors={fieldErrors}
           specialties={specialties}
           onChange={(name, value) => updateSection('doctor', name, value)}
+          onBlur={(name) => handleBlur('doctor', name)}
         />
 
         {message && <p className="banner error">{message}</p>}

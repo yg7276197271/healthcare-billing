@@ -1,5 +1,5 @@
 // One label + input + error message. Used by every form section.
-function Field({ id, label, value, onChange, error, placeholder, readOnly = false, maxLength }) {
+function Field({ id, label, value, onChange, onBlur, error, placeholder, readOnly = false, maxLength }) {
   return (
     <div className={error ? 'field has-error' : 'field'}>
       <label htmlFor={id}>{label}</label>
@@ -8,6 +8,7 @@ function Field({ id, label, value, onChange, error, placeholder, readOnly = fals
         type="text"
         value={value}
         onChange={(event) => onChange(event.target.value)}
+        onBlur={onBlur}
         placeholder={placeholder}
         readOnly={readOnly}
         maxLength={maxLength}
