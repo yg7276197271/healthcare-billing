@@ -7,6 +7,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.time.LocalDate;
+
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -29,9 +31,9 @@ class NewSpecialtyTest {
                           "patient":   { "firstName": "Ann", "lastName": "Lee", "dob": "1985-04-12" },
                           "insurance": { "bin": "610014", "pcn": "MEDDPROD", "memberId": "M123456" },
                           "doctor":    { "firstName": "Raj", "lastName": "Rao", "npi": "1234567893",
-                                         "specialty": "DERMATOLOGY", "practiceStartDate": "2001-06-01" }
+                                         "specialty": "DERMATOLOGY", "practiceStartDate": "%s" }
                         }
-                        """))
+                        """.formatted(LocalDate.now().minusYears(25))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.consultationFee").value(850.00));
     }

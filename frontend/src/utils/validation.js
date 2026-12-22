@@ -31,7 +31,7 @@ function nameProblem(value) {
   if (!value.trim()) {
     return 'is required';
   }
-  return value.trim().length > 50 ? 'must be at most 50 characters' : null;
+  return value.length > 50 ? 'must be at most 50 characters' : null;
 }
 
 function dateProblem(text, today, isBirthDate) {

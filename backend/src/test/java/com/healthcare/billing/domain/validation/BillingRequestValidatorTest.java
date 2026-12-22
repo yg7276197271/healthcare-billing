@@ -5,6 +5,8 @@ import com.healthcare.billing.domain.model.Insurance;
 import com.healthcare.billing.domain.model.Patient;
 import com.healthcare.billing.domain.calc.TestFees;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.time.LocalDate;
 
@@ -74,5 +76,30 @@ class BillingRequestValidatorTest {
         assertThatThrownBy(() -> validator.validate(patient, insurance, noSpecialty, TODAY))
                 .isInstanceOfSatisfying(ValidationException.class, e ->
                         assertThat(e.errors()).extracting(FieldError::field).containsExactly("doctor.specialty"));
+    }
+
+    @Test
+    void rejectsANameLongerThan50Characters() {
+        Patient longName = new Patient("A".repeat(51), "Lee", LocalDate.of(1985, 4, 12));
+
+        assertOnlyFieldRejected(longName, insurance, "patient.firstName");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"ABC-1", "ABCDEFGHIJK"})
+    void rejectsAPcnThatIsNotOneToTenLettersOrDigits(String pcn) {
+        assertOnlyFieldRejected(patient, new Insurance("610014", pcn, "M123456"), "insurance.pcn");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"M 12", "M12345678901234567890"})
+    void rejectsAMemberIdThatIsNotOneToTwentyLettersOrDigits(String memberId) {
+        assertOnlyFieldRejected(patient, new Insurance("610014", "MEDDPROD", memberId), "insurance.memberId");
+    }
+
+    private void assertOnlyFieldRejected(Patient p, Insurance i, String field) {
+        assertThatThrownBy(() -> validator.validate(p, i, doctor, TODAY))
+                .isInstanceOfSatisfying(ValidationException.class, e ->
+                        assertThat(e.errors()).extracting(FieldError::field).containsExactly(field));
     }
 }

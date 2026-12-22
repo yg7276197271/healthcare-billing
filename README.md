@@ -6,6 +6,8 @@ A small full-stack app that bills a doctor's consultation. You enter the patient
 - **Frontend:** React (JavaScript) with Vite
 - **Storage:** in memory, no database
 
+The brief asks for Kotlin (Linx uses Kotlin with Micronaut). I wrote the backend in Java 17 with Spring Boot instead. The billing rules under `domain/` use no framework code, so they would move to Kotlin and Micronaut without changing the design.
+
 ## How the bill is worked out
 
 1. **Fee** comes from the doctor's specialty and years of experience:
@@ -49,7 +51,7 @@ insurance 977.76 + co-pay 108.64
 
 ## Running it
 
-You need **JDK 17** and **Node 18 or newer**. Maven is not needed, the project includes the Maven wrapper.
+You need **JDK 17** and **Node 20.19+ or 22.12+** (Vite 8 needs it). Maven is not needed, the project includes the Maven wrapper.
 
 Check Java first: `java -version` should say 17.
 
