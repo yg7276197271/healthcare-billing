@@ -12,7 +12,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/** A specialty added only as a configuration line must work end to end. */
 @SpringBootTest(properties = "billing.fees.DERMATOLOGY=600,850,1100")
 @AutoConfigureMockMvc
 class NewSpecialtyTest {

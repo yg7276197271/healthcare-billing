@@ -14,7 +14,6 @@ const emptyForm = {
   doctor: { firstName: '', lastName: '', npi: '', specialty: '', practiceStartDate: '' },
 };
 
-// The API expects ISO dates, the form holds US dates.
 function toRequest(form) {
   return {
     patient: { ...form.patient, dob: usToIso(form.patient.dob) },
@@ -47,19 +46,15 @@ function App() {
   const [fieldErrors, setFieldErrors] = useState({});
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
-  const formRef = useRef(null); // lets us move the cursor to the first field with a problem
+  const formRef = useRef(null);
 
   function updateSection(section, name, value) {
     setForm((current) => ({ ...current, [section]: { ...current[section], [name]: value } }));
-    // Editing a field clears its old error; it is checked again when the user leaves it.
     setFieldErrors((current) => withoutKey(current, `${section}.${name}`));
-    // The bill on screen belongs to the old values, so drop it.
     setBill(null);
     setCompletedId(null);
   }
 
-  // Check one field when the user leaves it. Empty fields are left alone until submit, so
-  // tabbing through the form doesn't fill it with "is required" messages.
   function handleBlur(section, name) {
     const path = `${section}.${name}`;
     if (form[section][name] === '') {
@@ -69,7 +64,6 @@ function App() {
     setFieldErrors((current) => (problem ? { ...current, [path]: problem } : withoutKey(current, path)));
   }
 
-  // Puts the cursor in the first invalid field, in page order. Field ids look like "doctor-npi".
   function focusFirstInvalid(errors) {
     const firstPath = FIELD_ORDER.find((path) => errors[path]);
     if (firstPath) {
@@ -85,7 +79,6 @@ function App() {
     setMessage('');
   }
 
-  // Runs one API call and puts any error on screen. Returns the result, or null if it failed.
   async function callApi(apiCall) {
     setMessage('');
     setFieldErrors({});

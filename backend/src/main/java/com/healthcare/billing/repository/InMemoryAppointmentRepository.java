@@ -10,8 +10,6 @@ import java.util.concurrent.ConcurrentHashMap;
 @Repository
 public class InMemoryAppointmentRepository implements AppointmentRepository {
 
-    // patient key -> (appointment id -> appointment). Counting looks at one patient's
-    // visits only, so it does not slow down as other patients are added.
     private final Map<String, Map<String, Appointment>> byPatient = new ConcurrentHashMap<>();
 
     @Override

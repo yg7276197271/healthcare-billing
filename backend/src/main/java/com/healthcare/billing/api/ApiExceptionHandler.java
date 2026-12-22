@@ -21,10 +21,6 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
-/**
- * Every error leaves the API in the same JSON: {"errors":[{"field":"...","message":"..."}]}.
- * The base class covers Spring's own errors (404, 405, 415 and so on).
- */
 @RestControllerAdvice
 public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 
@@ -34,7 +30,6 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         return new ErrorResponse(ex.errors());
     }
 
-    // patient / insurance / doctor block missing entirely
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
                                                                   HttpHeaders headers,
@@ -46,7 +41,6 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         return handleExceptionInternal(ex, new ErrorResponse(errors), headers, status, request);
     }
 
-    // broken JSON, or a value of the wrong kind (a bad date, for example)
     @Override
     protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex,
                                                                   HttpHeaders headers,
@@ -56,7 +50,6 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         return handleExceptionInternal(ex, body, headers, status, request);
     }
 
-    // Everything the base class handles passes through here, so the shape is set in one place.
     @Override
     protected ResponseEntity<Object> handleExceptionInternal(Exception ex,
                                                              Object body,

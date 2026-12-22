@@ -1,10 +1,8 @@
-// All HTTP calls live here, so components only deal with data and never with URLs.
-
 export class ApiError extends Error {
   constructor(status, errors) {
     super('API request failed with status ' + status);
     this.status = status;
-    this.errors = errors; // [{ field, message }]
+    this.errors = errors;
   }
 }
 
@@ -25,7 +23,6 @@ async function request(path, options) {
       errors = body.errors;
     }
   } catch {
-    // body was not JSON, keep the generic message
   }
   throw new ApiError(response.status, errors);
 }

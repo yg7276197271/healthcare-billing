@@ -6,15 +6,10 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Consultation fee by specialty and experience band.
- * The specialties and fees are configuration (application.properties), not code.
- */
 public class FeeSchedule {
 
     private final Map<String, Map<ExperienceBand, BigDecimal>> fees = new LinkedHashMap<>();
 
-    /** @param feesBySpecialty one fee per experience band, in the order the bands are declared */
     public FeeSchedule(Map<String, List<BigDecimal>> feesBySpecialty) {
         if (feesBySpecialty == null || feesBySpecialty.isEmpty()) {
             throw new IllegalArgumentException("No specialty fees are configured");
@@ -42,7 +37,6 @@ public class FeeSchedule {
         return row.get(band);
     }
 
-    // A bad row stops the application at startup rather than producing a wrong bill later.
     private static Map<ExperienceBand, BigDecimal> row(String specialty, List<BigDecimal> amounts) {
         ExperienceBand[] bands = ExperienceBand.values();
         if (amounts.size() != bands.length || amounts.stream().anyMatch(amount -> amount.signum() <= 0)) {

@@ -26,10 +26,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * Exercises the real controllers, service, calculator and in-memory repository over fake HTTP.
- * No Spring context, no database, no network.
- */
 class BillingApiTest {
 
     private static final String VALID_REQUEST = """
@@ -149,7 +145,7 @@ class BillingApiTest {
     @Test
     void memberIdMatchingDoesNotDependOnTheServerLocale() throws Exception {
         Locale original = Locale.getDefault();
-        Locale.setDefault(Locale.forLanguageTag("tr-TR")); // Turkish upper-cases "i" differently
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"));
         try {
             String lower = VALID_REQUEST.replace("M123456", "mi123");
             String upper = VALID_REQUEST.replace("M123456", "MI123");

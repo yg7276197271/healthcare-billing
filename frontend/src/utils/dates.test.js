@@ -30,7 +30,7 @@ describe('usToIso', () => {
 });
 
 describe('calculateAge', () => {
-  const today = new Date(2026, 5, 15); // 15 June 2026
+  const today = new Date(2026, 5, 15);
 
   it('counts a birthday that is today', () => {
     expect(calculateAge('06/15/2000', today)).toBe(26);

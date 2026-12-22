@@ -6,7 +6,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** The fee table from the brief, for tests that run without Spring. */
 public final class TestFees {
 
     private TestFees() {

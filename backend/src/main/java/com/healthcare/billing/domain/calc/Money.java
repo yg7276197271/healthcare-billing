@@ -3,10 +3,6 @@ package com.healthcare.billing.domain.calc;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/**
- * Small helper so all money maths rounds the same way: 2 decimals, HALF_UP.
- * We use BigDecimal because double can't represent values like 0.1 exactly.
- */
 public final class Money {
 
     private static final int SCALE = 2;

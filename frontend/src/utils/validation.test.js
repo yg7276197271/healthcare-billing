@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { checkField, checkForm, FIELD_ORDER } from './validation.js';
 
-const today = new Date(2026, 11, 21); // 21 Dec 2026
+const today = new Date(2026, 11, 21);
 
 const goodForm = {
   patient: { firstName: 'Ann', lastName: 'Lee', dob: '04/12/1985' },
@@ -46,7 +46,6 @@ describe('checkForm', () => {
   });
 
   it('leaves the NPI checksum to the server', () => {
-    // 10 digits but a bad check digit: the form lets it through, the server rejects it.
     expect(checkField('doctor.npi', with_('doctor', 'npi', '1234567890'), today)).toBeUndefined();
   });
 

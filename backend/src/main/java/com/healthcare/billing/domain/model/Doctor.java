@@ -9,7 +9,6 @@ public record Doctor(String firstName,
                      String specialty,
                      LocalDate practiceStartDate) {
 
-    // Completed years of practice. 20 years exactly counts as 20.
     public int experienceYearsOn(LocalDate today) {
         return Period.between(practiceStartDate, today).getYears();
     }

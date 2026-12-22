@@ -35,12 +35,10 @@ public class BillingService {
         this.clock = clock;
     }
 
-    /** Works out the bill without saving anything. */
     public BillingResult preview(Patient patient, Insurance insurance, Doctor doctor) {
         return calculate(patient, insurance, doctor);
     }
 
-    /** Works out the bill and records the consultation as COMPLETE (counts towards future discounts). */
     public BillingResult completeBilling(Patient patient, Insurance insurance, Doctor doctor) {
         BillingResult result = calculate(patient, insurance, doctor);
 
@@ -68,7 +66,6 @@ public class BillingService {
         return new BillingResult(bill, patient.ageOn(today), experienceYears, priorVisits, null);
     }
 
-    // The brief has no patient id, so the insurance member id identifies the patient.
     private String patientKey(Insurance insurance) {
         return insurance.memberId().toUpperCase(Locale.ROOT);
     }

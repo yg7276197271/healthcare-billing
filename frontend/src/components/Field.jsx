@@ -1,4 +1,3 @@
-// One label + input + error message. Used by every form section.
 function Field({ id, label, value, onChange, onBlur, error, placeholder, readOnly = false, maxLength }) {
   return (
     <div className={error ? 'field has-error' : 'field'}>

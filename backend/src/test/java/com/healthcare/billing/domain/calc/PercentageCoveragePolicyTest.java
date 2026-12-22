@@ -22,7 +22,6 @@ class PercentageCoveragePolicyTest {
 
     @Test
     void roundsInsuranceHalfUpAndCopayTakesTheRemainder() {
-        // 90% of 10.05 = 9.045 -> 9.05, so copay must be 1.00
         CoveragePolicy.Split split = policy.split(Money.of("10.05"));
 
         assertThat(split.insuranceAmount().toPlainString()).isEqualTo("9.05");

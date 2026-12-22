@@ -2,10 +2,6 @@ package com.healthcare.billing.domain.model;
 
 import java.math.BigDecimal;
 
-/**
- * Result of a billing calculation. Every amount has 2 decimal places.
- * insuranceAmount + copayAmount always equals totalAmount.
- */
 public record Bill(BigDecimal consultationFee,
                    int discountPercent,
                    BigDecimal discountAmount,

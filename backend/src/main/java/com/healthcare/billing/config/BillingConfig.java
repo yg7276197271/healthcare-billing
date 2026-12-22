@@ -14,11 +14,6 @@ import org.springframework.context.annotation.Configuration;
 import java.math.BigDecimal;
 import java.time.Clock;
 
-/**
- * The domain classes know nothing about Spring, so this is where they get wired together
- * and where the business numbers (12% GST, 90% insurance, 10% max discount) live.
- * The fee table is the exception: it is read from application.properties.
- */
 @Configuration
 @EnableConfigurationProperties(BillingProperties.class)
 public class BillingConfig {

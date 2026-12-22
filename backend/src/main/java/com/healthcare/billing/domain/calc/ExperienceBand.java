@@ -1,8 +1,5 @@
 package com.healthcare.billing.domain.calc;
 
-/**
- * The experience ranges the fee table is built on. The limits live here and nowhere else.
- */
 public enum ExperienceBand {
 
     UNDER_20_YEARS(0),

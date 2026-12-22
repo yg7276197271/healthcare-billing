@@ -9,10 +9,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * All input rules live here, in one place. The UI repeats only the cheap ones for quick feedback;
- * this is the source of truth.
- */
 public class BillingRequestValidator {
 
     private static final int MAX_NAME_LENGTH = 50;
@@ -62,7 +58,6 @@ public class BillingRequestValidator {
         }
     }
 
-    // a specialty is valid when it has a fee configured
     private void checkSpecialty(List<FieldError> errors, String specialty) {
         if (specialty == null || specialty.isBlank()) {
             errors.add(new FieldError("doctor.specialty", "is required"));

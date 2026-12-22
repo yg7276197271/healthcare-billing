@@ -4,11 +4,6 @@ import com.healthcare.billing.domain.model.Bill;
 
 import java.math.BigDecimal;
 
-/**
- * Puts the billing rules in order:
- * fee -> discount -> tax on the discounted fee -> total -> insurance / co-pay.
- * Pure logic: no database, no clock, no framework.
- */
 public class BillCalculator {
 
     private final FeeSchedule feeSchedule;

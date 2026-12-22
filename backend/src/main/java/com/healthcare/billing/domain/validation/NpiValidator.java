@@ -1,9 +1,5 @@
 package com.healthcare.billing.domain.validation;
 
-/**
- * An NPI is 10 digits and the last one is a check digit (Luhn algorithm).
- * For NPIs the Luhn check is run with the prefix 80840 in front of the number.
- */
 public final class NpiValidator {
 
     private static final String PREFIX = "80840";

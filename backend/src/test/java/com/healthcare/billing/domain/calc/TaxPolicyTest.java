@@ -17,7 +17,6 @@ class TaxPolicyTest {
 
     @Test
     void roundsToTheNearestCent() {
-        // 12% of 33.33 = 3.9996 -> 4.00
         assertThat(gst.taxOn(Money.of("33.33")).toPlainString()).isEqualTo("4.00");
     }
 

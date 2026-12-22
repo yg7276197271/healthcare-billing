@@ -38,7 +38,6 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 class BillingServiceTest {
 
-    // "Today" is fixed so experience and age never change under the tests.
     private static final Clock CLOCK = Clock.fixed(Instant.parse("2026-06-15T10:00:00Z"), ZoneOffset.UTC);
 
     @Mock
@@ -48,7 +47,6 @@ class BillingServiceTest {
 
     private final Patient patient = new Patient("Ann", "Lee", LocalDate.of(1985, 4, 12));
     private final Insurance insurance = new Insurance("610014", "MEDDPROD", "m123456");
-    // started 2001-06-01 -> 25 completed years on 2026-06-15
     private final Doctor ortho = new Doctor("Raj", "Rao", "1234567893", "ORTHO", LocalDate.of(2001, 6, 1));
 
     @BeforeEach
@@ -104,7 +102,6 @@ class BillingServiceTest {
 
     @Test
     void memberIdMatchesRegardlessOfCase() {
-        // the fixture insurance has member id "m123456" in lower case
         when(repository.countComplete("M123456")).thenReturn(2);
 
         BillingResult result = service.preview(patient, insurance, ortho);

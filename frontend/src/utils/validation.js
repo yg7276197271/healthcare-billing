@@ -1,9 +1,5 @@
 import { calculateAge, parseUsDate } from './dates.js';
 
-// Quick format checks for instant feedback. The server repeats all of them and also does the
-// ones that need more than the form (the NPI checksum), so it stays the final authority.
-
-// Fields in the order they appear on the page, used to focus the first one with a problem.
 export const FIELD_ORDER = [
   'patient.firstName',
   'patient.lastName',
@@ -52,7 +48,6 @@ function dateProblem(text, today, isBirthDate) {
   return null;
 }
 
-// Returns { 'patient.dob': 'message', ... }. Empty object means the form looks fine.
 export function checkForm(form, today = new Date()) {
   const problems = {
     'patient.firstName': nameProblem(form.patient.firstName),
@@ -79,7 +74,6 @@ export function checkForm(form, today = new Date()) {
   return errors;
 }
 
-// The message for one field, or undefined when it is fine.
 export function checkField(path, form, today = new Date()) {
   return checkForm(form, today)[path];
 }

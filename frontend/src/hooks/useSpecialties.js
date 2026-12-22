@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getSpecialties } from '../api/billingApi.js';
 
-// Loads the specialty list once, for the dropdown. Returns the list and an error message if it failed.
 function useSpecialties() {
   const [specialties, setSpecialties] = useState([]);
   const [error, setError] = useState('');

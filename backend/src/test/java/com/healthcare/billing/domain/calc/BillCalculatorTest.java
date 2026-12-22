@@ -58,7 +58,6 @@ class BillCalculatorTest {
     void taxIsChargedOnTheDiscountedFeeNotTheFullFee() {
         Bill bill = calculator.calculate("ORTHO", 5, 5);
 
-        // fee 800, 5% off = 40, taxable 760, GST 12% of 760 = 91.20 (not 12% of 800 = 96.00)
         assertThat(bill.gstAmount().toPlainString()).isEqualTo("91.20");
     }
 

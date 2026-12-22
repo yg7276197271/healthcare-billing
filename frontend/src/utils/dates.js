@@ -1,8 +1,5 @@
-// The form uses US dates (MM/DD/YYYY). The API uses ISO dates (yyyy-MM-dd).
-
 const US_DATE = /^(\d{2})\/(\d{2})\/(\d{4})$/;
 
-// Returns { year, month, day } or null. Rejects things like 02/30/2024.
 export function parseUsDate(text) {
   const match = US_DATE.exec((text || '').trim());
   if (!match) {
@@ -28,7 +25,6 @@ export function usToIso(text) {
   return `${parsed.year}-${mm}-${dd}`;
 }
 
-// Whole years between the date and today. Empty string when the date is missing, invalid or in the future.
 export function calculateAge(usText, today = new Date()) {
   const parsed = parseUsDate(usText);
   if (!parsed) {

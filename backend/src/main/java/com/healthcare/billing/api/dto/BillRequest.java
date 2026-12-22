@@ -5,10 +5,6 @@ import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 
-/**
- * JSON shape of a billing request. Dates are ISO (yyyy-MM-dd) on the wire;
- * the UI converts to and from MM/DD/YYYY. Detailed rules are checked in the domain validator.
- */
 public record BillRequest(@NotNull @Valid PatientDto patient,
                           @NotNull @Valid InsuranceDto insurance,
                           @NotNull @Valid DoctorDto doctor) {
