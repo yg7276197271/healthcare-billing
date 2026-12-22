@@ -138,7 +138,7 @@ Bad input returns 400 with the field name:
 ## Code layout
 
 ```
-backend/src/main/java/com/yogesh/billing/
+backend/src/main/java/com/healthcare/billing/
   api/          controllers, request/response objects, error handler
   service/      BillingService: preview and complete billing
   domain/

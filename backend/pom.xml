@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.yogesh</groupId>
+    <groupId>com.healthcare</groupId>
     <artifactId>healthcare-billing</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>healthcare-billing</name>
