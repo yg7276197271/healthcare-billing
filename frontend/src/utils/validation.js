@@ -60,7 +60,7 @@ export function checkForm(form, today = new Date()) {
       : 'must be 1-20 letters or digits',
     'doctor.firstName': nameProblem(form.doctor.firstName),
     'doctor.lastName': nameProblem(form.doctor.lastName),
-    'doctor.npi': TEN_DIGITS.test(form.doctor.npi) ? null : 'must be a valid 10-digit NPI',
+    'doctor.npi': TEN_DIGITS.test(form.doctor.npi) ? null : 'must be exactly 10 digits',
     'doctor.specialty': form.doctor.specialty ? null : 'is required',
     'doctor.practiceStartDate': dateProblem(form.doctor.practiceStartDate, today, false),
   };

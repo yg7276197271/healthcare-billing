@@ -122,7 +122,7 @@ Response:
 Bad input returns 400 with the field name:
 
 ```json
-{ "errors": [ { "field": "doctor.npi", "message": "must be a valid 10-digit NPI" } ] }
+{ "errors": [ { "field": "doctor.npi", "message": "must be exactly 10 digits" } ] }
 ```
 
 ### Validation rules
@@ -134,7 +134,7 @@ Bad input returns 400 with the field name:
 | BIN | exactly 6 digits |
 | PCN | 1 to 10 letters or digits |
 | Member ID | 1 to 20 letters or digits |
-| NPI | 10 digits and a valid check digit (Luhn, with the 80840 prefix used for NPIs) |
+| NPI | exactly 10 digits |
 | Specialty | must be one in the fee table |
 | Practice start date | real date, not in the future |
 
@@ -147,7 +147,7 @@ backend/src/main/java/com/healthcare/billing/
   domain/
     model/      Patient, Doctor, Insurance, Bill, Appointment (records) and enums
     calc/       FeeSchedule, DiscountPolicy, TaxPolicy, CoveragePolicy, BillCalculator, Money
-    validation/ input rules and the NPI check
+    validation/ input rules
   repository/   AppointmentRepository (interface) and the in-memory version
   config/       wiring of the beans and the business numbers (12%, 90%, 10%)
 

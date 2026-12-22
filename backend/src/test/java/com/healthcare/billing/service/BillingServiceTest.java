@@ -111,7 +111,7 @@ class BillingServiceTest {
 
     @Test
     void invalidRequestIsRejectedBeforeAnyStorageCall() {
-        Doctor badNpi = new Doctor("Raj", "Rao", "0000000000", "ORTHO", LocalDate.of(2001, 6, 1));
+        Doctor badNpi = new Doctor("Raj", "Rao", "12345", "ORTHO", LocalDate.of(2001, 6, 1));
 
         assertThatThrownBy(() -> service.completeBilling(patient, insurance, badNpi))
                 .isInstanceOf(ValidationException.class);

@@ -30,7 +30,7 @@ class BillingRequestValidatorTest {
     @Test
     void rejectsBadNpiAndBinTogetherAndReportsBothFields() {
         Insurance badInsurance = new Insurance("12345", "MEDDPROD", "M123456");
-        Doctor badDoctor = new Doctor("Raj", "Rao", "1234567890", "ORTHO", LocalDate.of(2001, 6, 1));
+        Doctor badDoctor = new Doctor("Raj", "Rao", "12345", "ORTHO", LocalDate.of(2001, 6, 1));
 
         assertThatThrownBy(() -> validator.validate(patient, badInsurance, badDoctor, TODAY))
                 .isInstanceOfSatisfying(ValidationException.class, e ->

@@ -33,9 +33,7 @@ public class BillingRequestValidator {
 
         checkName(errors, "doctor.firstName", doctor.firstName());
         checkName(errors, "doctor.lastName", doctor.lastName());
-        if (!NpiValidator.isValid(doctor.npi())) {
-            errors.add(new FieldError("doctor.npi", "must be a valid 10-digit NPI"));
-        }
+        checkPattern(errors, "doctor.npi", doctor.npi(), "\\d{10}", "must be exactly 10 digits");
         checkSpecialty(errors, doctor.specialty());
         checkPracticeStartDate(errors, doctor.practiceStartDate(), today);
 

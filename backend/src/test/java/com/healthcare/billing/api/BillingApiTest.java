@@ -96,7 +96,7 @@ class BillingApiTest {
 
     @Test
     void invalidNpiGivesA400WithTheFieldName() throws Exception {
-        String badNpi = VALID_REQUEST.replace("1234567893", "1234567890");
+        String badNpi = VALID_REQUEST.replace("1234567893", "12345");
 
         mockMvc.perform(post("/api/bills/preview").contentType(MediaType.APPLICATION_JSON).content(badNpi))
                 .andExpect(status().isBadRequest())
