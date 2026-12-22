@@ -18,6 +18,7 @@ import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.Locale;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -106,12 +107,12 @@ class BillingApiTest {
     }
 
     @Test
-    void wrongDateFormatGivesA400() throws Exception {
+    void wrongDateFormatGivesA400OnThatField() throws Exception {
         String usDate = VALID_REQUEST.replace("1985-04-12", "04/12/1985");
 
         mockMvc.perform(post("/api/bills/preview").contentType(MediaType.APPLICATION_JSON).content(usDate))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.errors[0].field").value("body"));
+                .andExpect(jsonPath("$.errors[0].field").value("patient.dob"));
     }
 
     @Test
@@ -119,7 +120,45 @@ class BillingApiTest {
         String unknown = VALID_REQUEST.replace("ORTHO", "ASTROLOGY");
 
         mockMvc.perform(post("/api/bills/preview").contentType(MediaType.APPLICATION_JSON).content(unknown))
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[0].field").value("doctor.specialty"));
+    }
+
+    @Test
+    void brokenJsonGivesA400() throws Exception {
+        mockMvc.perform(post("/api/bills/preview").contentType(MediaType.APPLICATION_JSON).content("{"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[0].field").value("body"));
+    }
+
+    @Test
+    void wrongMethodUsesTheSameErrorShape() throws Exception {
+        mockMvc.perform(get("/api/bills/preview"))
+                .andExpect(status().isMethodNotAllowed())
+                .andExpect(jsonPath("$.errors[0].field").value("request"));
+    }
+
+    @Test
+    void wrongContentTypeUsesTheSameErrorShape() throws Exception {
+        mockMvc.perform(post("/api/bills/preview").contentType(MediaType.TEXT_PLAIN).content("x"))
+                .andExpect(status().isUnsupportedMediaType())
+                .andExpect(jsonPath("$.errors[0].field").value("request"));
+    }
+
+    @Test
+    void memberIdMatchingDoesNotDependOnTheServerLocale() throws Exception {
+        Locale original = Locale.getDefault();
+        Locale.setDefault(Locale.forLanguageTag("tr-TR")); // Turkish upper-cases "i" differently
+        try {
+            String lower = VALID_REQUEST.replace("M123456", "mi123");
+            String upper = VALID_REQUEST.replace("M123456", "MI123");
+            mockMvc.perform(post("/api/bills").contentType(MediaType.APPLICATION_JSON).content(lower))
+                    .andExpect(status().isCreated());
+            mockMvc.perform(post("/api/bills/preview").contentType(MediaType.APPLICATION_JSON).content(upper))
+                    .andExpect(jsonPath("$.priorCompletedVisits").value(1));
+        } finally {
+            Locale.setDefault(original);
+        }
     }
 
     @Test

@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.Locale;
 import java.util.UUID;
 
 @Service
@@ -69,6 +70,6 @@ public class BillingService {
 
     // The brief has no patient id, so the insurance member id identifies the patient.
     private String patientKey(Insurance insurance) {
-        return insurance.memberId().toUpperCase();
+        return insurance.memberId().toUpperCase(Locale.ROOT);
     }
 }

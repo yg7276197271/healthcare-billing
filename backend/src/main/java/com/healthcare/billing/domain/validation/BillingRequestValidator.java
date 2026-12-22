@@ -24,9 +24,9 @@ public class BillingRequestValidator {
         checkName(errors, "patient.lastName", patient.lastName());
         checkDateOfBirth(errors, patient.dob(), today);
 
-        checkDigits(errors, "insurance.bin", insurance.bin(), "\\d{6}", "must be exactly 6 digits");
-        checkDigits(errors, "insurance.pcn", insurance.pcn(), "[A-Za-z0-9]{1,10}", "must be 1 to 10 letters or digits");
-        checkDigits(errors, "insurance.memberId", insurance.memberId(), "[A-Za-z0-9]{1,20}", "must be 1 to 20 letters or digits");
+        checkPattern(errors, "insurance.bin", insurance.bin(), "\\d{6}", "must be exactly 6 digits");
+        checkPattern(errors, "insurance.pcn", insurance.pcn(), "[A-Za-z0-9]{1,10}", "must be 1 to 10 letters or digits");
+        checkPattern(errors, "insurance.memberId", insurance.memberId(), "[A-Za-z0-9]{1,20}", "must be 1 to 20 letters or digits");
 
         checkName(errors, "doctor.firstName", doctor.firstName());
         checkName(errors, "doctor.lastName", doctor.lastName());
@@ -51,7 +51,7 @@ public class BillingRequestValidator {
         }
     }
 
-    private void checkDigits(List<FieldError> errors, String field, String value, String regex, String message) {
+    private void checkPattern(List<FieldError> errors, String field, String value, String regex, String message) {
         if (value == null || !value.matches(regex)) {
             errors.add(new FieldError(field, message));
         }

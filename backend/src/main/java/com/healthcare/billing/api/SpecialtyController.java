@@ -1,6 +1,7 @@
 package com.healthcare.billing.api;
 
 import com.healthcare.billing.api.dto.SpecialtyFees;
+import com.healthcare.billing.domain.calc.ExperienceBand;
 import com.healthcare.billing.domain.calc.FeeSchedule;
 import com.healthcare.billing.domain.model.Specialty;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,9 +26,9 @@ public class SpecialtyController {
         return Arrays.stream(Specialty.values())
                 .map(s -> new SpecialtyFees(
                         s.name(),
-                        feeSchedule.feeFor(s, 0),
-                        feeSchedule.feeFor(s, 20),
-                        feeSchedule.feeFor(s, 30)))
+                        feeSchedule.feeFor(s, ExperienceBand.UNDER_20_YEARS),
+                        feeSchedule.feeFor(s, ExperienceBand.FROM_20_TO_29_YEARS),
+                        feeSchedule.feeFor(s, ExperienceBand.FROM_30_YEARS)))
                 .toList();
     }
 }

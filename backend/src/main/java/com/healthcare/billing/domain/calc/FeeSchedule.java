@@ -7,24 +7,20 @@ import java.util.EnumMap;
 import java.util.Map;
 
 /**
- * Consultation fee by specialty and years of experience.
- * Bands: under 20 years, 20 to 29 years, 30 years and above.
- * Adding a specialty is just a new row in standard().
+ * Consultation fee by specialty and experience band.
+ * Adding a specialty means a new enum constant and a new row in standard().
  */
 public class FeeSchedule {
 
-    private static final int MID_BAND_STARTS_AT = 20;
-    private static final int TOP_BAND_STARTS_AT = 30;
+    private final Map<Specialty, Map<ExperienceBand, BigDecimal>> fees;
 
-    private final Map<Specialty, BigDecimal[]> fees;
-
-    public FeeSchedule(Map<Specialty, BigDecimal[]> fees) {
+    public FeeSchedule(Map<Specialty, Map<ExperienceBand, BigDecimal>> fees) {
         this.fees = new EnumMap<>(Specialty.class);
         this.fees.putAll(fees);
     }
 
     public static FeeSchedule standard() {
-        Map<Specialty, BigDecimal[]> fees = new EnumMap<>(Specialty.class);
+        Map<Specialty, Map<ExperienceBand, BigDecimal>> fees = new EnumMap<>(Specialty.class);
         fees.put(Specialty.ORTHO, row("800", "1000", "1500"));
         fees.put(Specialty.CARDIO, row("1000", "1500", "2000"));
         // not in the brief, assumed
@@ -34,24 +30,21 @@ public class FeeSchedule {
     }
 
     public BigDecimal feeFor(Specialty specialty, int experienceYears) {
-        BigDecimal[] row = fees.get(specialty);
+        return feeFor(specialty, ExperienceBand.forYears(experienceYears));
+    }
+
+    public BigDecimal feeFor(Specialty specialty, ExperienceBand band) {
+        Map<ExperienceBand, BigDecimal> row = fees.get(specialty);
         if (row == null) {
             throw new IllegalArgumentException("No fee configured for specialty " + specialty);
         }
-        return row[bandFor(experienceYears)];
+        return row.get(band);
     }
 
-    private int bandFor(int experienceYears) {
-        if (experienceYears >= TOP_BAND_STARTS_AT) {
-            return 2;
-        }
-        if (experienceYears >= MID_BAND_STARTS_AT) {
-            return 1;
-        }
-        return 0;
-    }
-
-    private static BigDecimal[] row(String low, String mid, String top) {
-        return new BigDecimal[]{Money.of(low), Money.of(mid), Money.of(top)};
+    private static Map<ExperienceBand, BigDecimal> row(String under20, String from20To29, String from30) {
+        return new EnumMap<>(Map.of(
+                ExperienceBand.UNDER_20_YEARS, Money.of(under20),
+                ExperienceBand.FROM_20_TO_29_YEARS, Money.of(from20To29),
+                ExperienceBand.FROM_30_YEARS, Money.of(from30)));
     }
 }
