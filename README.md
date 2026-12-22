@@ -77,12 +77,9 @@ Open http://localhost:5173. The Vite dev server forwards `/api` calls to the bac
 ```
 cd backend
 ./mvnw test
-
-cd ../frontend
-npm test
 ```
 
-The backend tests need no database and no network.
+The unit tests cover the backend and need no database and no network.
 
 ## API
 
