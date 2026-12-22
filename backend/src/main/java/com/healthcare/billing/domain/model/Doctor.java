@@ -6,7 +6,7 @@ import java.time.Period;
 public record Doctor(String firstName,
                      String lastName,
                      String npi,
-                     Specialty specialty,
+                     String specialty,
                      LocalDate practiceStartDate) {
 
     // Completed years of practice. 20 years exactly counts as 20.

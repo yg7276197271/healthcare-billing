@@ -7,6 +7,7 @@ import com.healthcare.billing.domain.calc.FeeSchedule;
 import com.healthcare.billing.domain.calc.PercentageCoveragePolicy;
 import com.healthcare.billing.domain.calc.TaxPolicy;
 import com.healthcare.billing.domain.validation.BillingRequestValidator;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -16,8 +17,10 @@ import java.time.Clock;
 /**
  * The domain classes know nothing about Spring, so this is where they get wired together
  * and where the business numbers (12% GST, 90% insurance, 10% max discount) live.
+ * The fee table is the exception: it is read from application.properties.
  */
 @Configuration
+@EnableConfigurationProperties(BillingProperties.class)
 public class BillingConfig {
 
     @Bean
@@ -26,8 +29,8 @@ public class BillingConfig {
     }
 
     @Bean
-    public FeeSchedule feeSchedule() {
-        return FeeSchedule.standard();
+    public FeeSchedule feeSchedule(BillingProperties properties) {
+        return new FeeSchedule(properties.fees());
     }
 
     @Bean
@@ -54,7 +57,7 @@ public class BillingConfig {
     }
 
     @Bean
-    public BillingRequestValidator billingRequestValidator() {
-        return new BillingRequestValidator();
+    public BillingRequestValidator billingRequestValidator(FeeSchedule feeSchedule) {
+        return new BillingRequestValidator(feeSchedule);
     }
 }

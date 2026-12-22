@@ -17,6 +17,12 @@ A small full-stack app that bills a doctor's consultation. You enter the patient
    | Neuro (my assumption) | $900 | $1200 | $1700 |
    | Pediatrics (my assumption) | $500 | $700 | $900 |
 
+   The fees are configuration, in `backend/src/main/resources/application.properties`. A new specialty is one line (under 20, 20 to 29, 30+ years) and a restart:
+
+   ```properties
+   billing.fees.DERMATOLOGY=600,850,1100
+   ```
+
 2. **Discount** is n% if the patient has n earlier appointments with status `COMPLETE`, capped at 10%. It is applied before tax.
 3. **GST** is 12% of the discounted fee.
 4. **Total** = discounted fee + GST.

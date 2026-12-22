@@ -3,7 +3,6 @@ package com.healthcare.billing.api;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.exc.MismatchedInputException;
 import com.healthcare.billing.api.dto.ErrorResponse;
-import com.healthcare.billing.domain.model.Specialty;
 import com.healthcare.billing.domain.validation.FieldError;
 import com.healthcare.billing.domain.validation.ValidationException;
 import org.springframework.http.HttpHeaders;
@@ -19,7 +18,6 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import java.time.LocalDate;
-import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -48,7 +46,7 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         return handleExceptionInternal(ex, new ErrorResponse(errors), headers, status, request);
     }
 
-    // broken JSON, or a value of the wrong kind (bad date, unknown specialty)
+    // broken JSON, or a value of the wrong kind (a bad date, for example)
     @Override
     protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex,
                                                                   HttpHeaders headers,
@@ -85,9 +83,6 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     private String expected(Class<?> type) {
         if (LocalDate.class.equals(type)) {
             return "must be a date as yyyy-MM-dd";
-        }
-        if (Specialty.class.equals(type)) {
-            return "must be one of " + Arrays.toString(Specialty.values());
         }
         return "has an invalid value";
     }

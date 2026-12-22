@@ -10,10 +10,10 @@ import com.healthcare.billing.domain.model.AppointmentStatus;
 import com.healthcare.billing.domain.model.Doctor;
 import com.healthcare.billing.domain.model.Insurance;
 import com.healthcare.billing.domain.model.Patient;
-import com.healthcare.billing.domain.model.Specialty;
 import com.healthcare.billing.domain.validation.BillingRequestValidator;
 import com.healthcare.billing.domain.validation.ValidationException;
 import com.healthcare.billing.repository.AppointmentRepository;
+import com.healthcare.billing.domain.calc.TestFees;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -49,16 +49,16 @@ class BillingServiceTest {
     private final Patient patient = new Patient("Ann", "Lee", LocalDate.of(1985, 4, 12));
     private final Insurance insurance = new Insurance("610014", "MEDDPROD", "m123456");
     // started 2001-06-01 -> 25 completed years on 2026-06-15
-    private final Doctor ortho = new Doctor("Raj", "Rao", "1234567893", Specialty.ORTHO, LocalDate.of(2001, 6, 1));
+    private final Doctor ortho = new Doctor("Raj", "Rao", "1234567893", "ORTHO", LocalDate.of(2001, 6, 1));
 
     @BeforeEach
     void setUp() {
         BillCalculator calculator = new BillCalculator(
-                FeeSchedule.standard(),
+                TestFees.standard(),
                 new DiscountPolicy(10),
                 new TaxPolicy(new BigDecimal("12")),
                 new PercentageCoveragePolicy(new BigDecimal("90")));
-        service = new BillingService(repository, calculator, new BillingRequestValidator(), CLOCK);
+        service = new BillingService(repository, calculator, new BillingRequestValidator(TestFees.standard()), CLOCK);
     }
 
     @Test
@@ -114,7 +114,7 @@ class BillingServiceTest {
 
     @Test
     void invalidRequestIsRejectedBeforeAnyStorageCall() {
-        Doctor badNpi = new Doctor("Raj", "Rao", "0000000000", Specialty.ORTHO, LocalDate.of(2001, 6, 1));
+        Doctor badNpi = new Doctor("Raj", "Rao", "0000000000", "ORTHO", LocalDate.of(2001, 6, 1));
 
         assertThatThrownBy(() -> service.completeBilling(patient, insurance, badNpi))
                 .isInstanceOf(ValidationException.class);

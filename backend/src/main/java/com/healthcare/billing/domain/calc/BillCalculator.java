@@ -1,7 +1,6 @@
 package com.healthcare.billing.domain.calc;
 
 import com.healthcare.billing.domain.model.Bill;
-import com.healthcare.billing.domain.model.Specialty;
 
 import java.math.BigDecimal;
 
@@ -27,7 +26,7 @@ public class BillCalculator {
         this.coveragePolicy = coveragePolicy;
     }
 
-    public Bill calculate(Specialty specialty, int doctorExperienceYears, int priorCompletedVisits) {
+    public Bill calculate(String specialty, int doctorExperienceYears, int priorCompletedVisits) {
         BigDecimal fee = feeSchedule.feeFor(specialty, doctorExperienceYears);
 
         int discountPercent = discountPolicy.percentFor(priorCompletedVisits);

@@ -1,6 +1,5 @@
 package com.healthcare.billing.api.dto;
 
-import com.healthcare.billing.domain.model.Specialty;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 
@@ -23,7 +22,7 @@ public record BillRequest(@NotNull @Valid PatientDto patient,
     public record DoctorDto(String firstName,
                             String lastName,
                             String npi,
-                            Specialty specialty,
+                            String specialty,
                             LocalDate practiceStartDate) {
     }
 }

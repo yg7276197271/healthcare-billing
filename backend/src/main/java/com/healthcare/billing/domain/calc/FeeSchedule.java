@@ -1,39 +1,40 @@
 package com.healthcare.billing.domain.calc;
 
-import com.healthcare.billing.domain.model.Specialty;
-
 import java.math.BigDecimal;
 import java.util.EnumMap;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
  * Consultation fee by specialty and experience band.
- * Adding a specialty means a new enum constant and a new row in standard().
+ * The specialties and fees are configuration (application.properties), not code.
  */
 public class FeeSchedule {
 
-    private final Map<Specialty, Map<ExperienceBand, BigDecimal>> fees;
+    private final Map<String, Map<ExperienceBand, BigDecimal>> fees = new LinkedHashMap<>();
 
-    public FeeSchedule(Map<Specialty, Map<ExperienceBand, BigDecimal>> fees) {
-        this.fees = new EnumMap<>(Specialty.class);
-        this.fees.putAll(fees);
+    /** @param feesBySpecialty one fee per experience band, in the order the bands are declared */
+    public FeeSchedule(Map<String, List<BigDecimal>> feesBySpecialty) {
+        if (feesBySpecialty == null || feesBySpecialty.isEmpty()) {
+            throw new IllegalArgumentException("No specialty fees are configured");
+        }
+        feesBySpecialty.forEach((specialty, amounts) -> fees.put(specialty, row(specialty, amounts)));
     }
 
-    public static FeeSchedule standard() {
-        Map<Specialty, Map<ExperienceBand, BigDecimal>> fees = new EnumMap<>(Specialty.class);
-        fees.put(Specialty.ORTHO, row("800", "1000", "1500"));
-        fees.put(Specialty.CARDIO, row("1000", "1500", "2000"));
-        // not in the brief, assumed
-        fees.put(Specialty.NEURO, row("900", "1200", "1700"));
-        fees.put(Specialty.PEDIATRICS, row("500", "700", "900"));
-        return new FeeSchedule(fees);
+    public List<String> specialties() {
+        return List.copyOf(fees.keySet());
     }
 
-    public BigDecimal feeFor(Specialty specialty, int experienceYears) {
+    public boolean supports(String specialty) {
+        return fees.containsKey(specialty);
+    }
+
+    public BigDecimal feeFor(String specialty, int experienceYears) {
         return feeFor(specialty, ExperienceBand.forYears(experienceYears));
     }
 
-    public BigDecimal feeFor(Specialty specialty, ExperienceBand band) {
+    public BigDecimal feeFor(String specialty, ExperienceBand band) {
         Map<ExperienceBand, BigDecimal> row = fees.get(specialty);
         if (row == null) {
             throw new IllegalArgumentException("No fee configured for specialty " + specialty);
@@ -41,10 +42,17 @@ public class FeeSchedule {
         return row.get(band);
     }
 
-    private static Map<ExperienceBand, BigDecimal> row(String under20, String from20To29, String from30) {
-        return new EnumMap<>(Map.of(
-                ExperienceBand.UNDER_20_YEARS, Money.of(under20),
-                ExperienceBand.FROM_20_TO_29_YEARS, Money.of(from20To29),
-                ExperienceBand.FROM_30_YEARS, Money.of(from30)));
+    // A bad row stops the application at startup rather than producing a wrong bill later.
+    private static Map<ExperienceBand, BigDecimal> row(String specialty, List<BigDecimal> amounts) {
+        ExperienceBand[] bands = ExperienceBand.values();
+        if (amounts.size() != bands.length || amounts.stream().anyMatch(amount -> amount.signum() <= 0)) {
+            throw new IllegalArgumentException(
+                    specialty + " needs " + bands.length + " positive fees, got " + amounts);
+        }
+        Map<ExperienceBand, BigDecimal> row = new EnumMap<>(ExperienceBand.class);
+        for (ExperienceBand band : bands) {
+            row.put(band, Money.round(amounts.get(band.ordinal())));
+        }
+        return row;
     }
 }

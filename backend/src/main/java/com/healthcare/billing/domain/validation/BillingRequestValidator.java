@@ -1,5 +1,6 @@
 package com.healthcare.billing.domain.validation;
 
+import com.healthcare.billing.domain.calc.FeeSchedule;
 import com.healthcare.billing.domain.model.Doctor;
 import com.healthcare.billing.domain.model.Insurance;
 import com.healthcare.billing.domain.model.Patient;
@@ -17,6 +18,12 @@ public class BillingRequestValidator {
     private static final int MAX_NAME_LENGTH = 50;
     private static final int MAX_PATIENT_AGE = 120;
 
+    private final FeeSchedule feeSchedule;
+
+    public BillingRequestValidator(FeeSchedule feeSchedule) {
+        this.feeSchedule = feeSchedule;
+    }
+
     public void validate(Patient patient, Insurance insurance, Doctor doctor, LocalDate today) {
         List<FieldError> errors = new ArrayList<>();
 
@@ -33,9 +40,7 @@ public class BillingRequestValidator {
         if (!NpiValidator.isValid(doctor.npi())) {
             errors.add(new FieldError("doctor.npi", "must be a valid 10-digit NPI"));
         }
-        if (doctor.specialty() == null) {
-            errors.add(new FieldError("doctor.specialty", "is required"));
-        }
+        checkSpecialty(errors, doctor.specialty());
         checkPracticeStartDate(errors, doctor.practiceStartDate(), today);
 
         if (!errors.isEmpty()) {
@@ -54,6 +59,16 @@ public class BillingRequestValidator {
     private void checkPattern(List<FieldError> errors, String field, String value, String regex, String message) {
         if (value == null || !value.matches(regex)) {
             errors.add(new FieldError(field, message));
+        }
+    }
+
+    // a specialty is valid when it has a fee configured
+    private void checkSpecialty(List<FieldError> errors, String specialty) {
+        if (specialty == null || specialty.isBlank()) {
+            errors.add(new FieldError("doctor.specialty", "is required"));
+        } else if (!feeSchedule.supports(specialty)) {
+            errors.add(new FieldError("doctor.specialty",
+                    "must be one of " + String.join(", ", feeSchedule.specialties())));
         }
     }
 

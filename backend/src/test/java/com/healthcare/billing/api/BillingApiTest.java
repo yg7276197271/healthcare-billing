@@ -8,6 +8,7 @@ import com.healthcare.billing.domain.calc.TaxPolicy;
 import com.healthcare.billing.domain.validation.BillingRequestValidator;
 import com.healthcare.billing.repository.InMemoryAppointmentRepository;
 import com.healthcare.billing.service.BillingService;
+import com.healthcare.billing.domain.calc.TestFees;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
@@ -45,14 +46,14 @@ class BillingApiTest {
     @BeforeEach
     void setUp() {
         Clock clock = Clock.fixed(Instant.parse("2026-06-15T10:00:00Z"), ZoneOffset.UTC);
-        FeeSchedule feeSchedule = FeeSchedule.standard();
+        FeeSchedule feeSchedule = TestFees.standard();
         BillCalculator calculator = new BillCalculator(
                 feeSchedule,
                 new DiscountPolicy(10),
                 new TaxPolicy(new BigDecimal("12")),
                 new PercentageCoveragePolicy(new BigDecimal("90")));
         BillingService service = new BillingService(
-                new InMemoryAppointmentRepository(), calculator, new BillingRequestValidator(), clock);
+                new InMemoryAppointmentRepository(), calculator, new BillingRequestValidator(TestFees.standard()), clock);
 
         mockMvc = MockMvcBuilders
                 .standaloneSetup(new BillingController(service), new SpecialtyController(feeSchedule))

@@ -42,6 +42,6 @@ class PatientAndDoctorTest {
     }
 
     private Doctor doctorStartedOn(LocalDate start) {
-        return new Doctor("Raj", "Rao", "1234567893", Specialty.ORTHO, start);
+        return new Doctor("Raj", "Rao", "1234567893", "ORTHO", start);
     }
 }
